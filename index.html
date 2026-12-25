@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraud Intelligence Universe</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050b15;
+  --panel:#0c1929;
+  --accent:#36e0c0;
+  --accent2:#65aaff;
+  --gold:#ffcc78;
+  --white:#f5f8ff;
+  --muted:#a8bad0;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  background:
+    radial-gradient(ellipse at 72% 48%,rgba(17,86,110,.24),transparent 42%),
+    radial-gradient(ellipse at 15% 85%,rgba(20,60,100,.18),transparent 40%),
+    #050b15;
+  overflow-x:hidden;
+}
+
+button{font-family:inherit}
+
+.page{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:minmax(300px,.78fr) minmax(540px,1.35fr);
+  align-items:center;
+  max-width:1600px;
+  margin:auto;
+  padding:35px 4.5%;
+  gap:25px;
+}
+
+/* LEFT HERO */
+
+.hero{
+  position:relative;
+  z-index:3;
+  padding:30px 0 30px 12px;
+}
+
+.hero-label{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 15px;
+  border:1px solid rgba(54,224,192,.32);
+  background:rgba(54,224,192,.08);
+  border-radius:30px;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2.2px;
+}
+
+.live-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+}
+
+.hero h1{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(42px,5.3vw,76px);
+  line-height:1.02;
+  letter-spacing:-3px;
+  margin:30px 0 0;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.hero h1 span{
+  display:block;
+  background:linear-gradient(100deg,#ffffff 5%,#a9e9ff 45%,#36e0c0 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 5px 20px rgba(54,224,192,.12));
+}
+
+.hero-line{
+  width:105px;
+  height:4px;
+  border-radius:10px;
+  margin:28px 0;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  box-shadow:0 0 18px rgba(54,224,192,.4);
+}
+
+.hero-description{
+  font-size:17px;
+  line-height:1.8;
+  color:#b8c8db;
+  max-width:430px;
+  margin:0;
+}
+
+.hero-description strong{
+  color:white;
+  font-weight:700;
+}
+
+.hero-points{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:30px;
+}
+
+.hero-point{
+  padding:10px 13px;
+  border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+  border-radius:10px;
+  color:#dce9f7;
+  font-size:12px;
+  font-weight:700;
+}
+
+.hero-point span{color:var(--accent);margin-right:6px}
+
+.hero-note{
+  margin-top:38px;
+  color:#8097af;
+  font-size:12px;
+  letter-spacing:1.4px;
+  font-weight:700;
+}
+
+/* UNIVERSE */
+
+.universe-wrap{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  min-width:0;
+}
+
+.universe{
+  position:relative;
+  width:min(100%,760px);
+  aspect-ratio:1;
+  perspective:1200px;
+  isolation:isolate;
+}
+
+.ambient{
+  position:absolute;
+  width:78%;
+  height:78%;
+  left:11%;
+  top:11%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(30,160,174,.19),rgba(15,70,110,.07) 45%,transparent 72%);
+  filter:blur(25px);
+  pointer-events:none;
+}
+
+/* 3D RINGS */
+
+.ring{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) rotateX(13deg);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.ring-outer{
+  width:97%;
+  height:97%;
+  border:1px solid rgba(91,185,226,.24);
+  box-shadow:0 0 25px rgba(54,150,220,.06),inset 0 0 20px rgba(54,150,220,.05);
+}
+
+.ring-middle{
+  width:78%;
+  height:78%;
+  border:2px solid rgba(54,224,192,.25);
+  box-shadow:0 0 25px rgba(54,224,192,.08),inset 0 0 20px rgba(54,224,192,.05);
+}
+
+.ring-inner{
+  width:55%;
+  height:55%;
+  border:1px dashed rgba(255,204,120,.32);
+}
+
+.ring-glow{
+  width:89%;
+  height:89%;
+  border:2px solid transparent;
+  border-top-color:rgba(54,224,192,.8);
+  border-bottom-color:rgba(90,150,255,.6);
+  filter:drop-shadow(0 0 8px rgba(54,224,192,.3));
+  animation:ringSpin 22s linear infinite;
+}
+
+@keyframes ringSpin{
+  from{transform:translate(-50%,-50%) rotateX(13deg) rotateZ(0deg)}
+  to{transform:translate(-50%,-50%) rotateX(13deg) rotateZ(360deg)}
+}
+
+/* CENTER 3D SPHERE */
+
+.center{
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(165px,22vw,230px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:2px solid rgba(106,245,223,.8);
+  background:
+    radial-gradient(circle at 30% 22%,rgba(255,255,255,.35),transparent 20%),
+    radial-gradient(circle at 35% 25%,#347b86 0%,#164b5c 30%,#0c263d 66%,#071321 100%);
+  box-shadow:
+    0 0 0 9px rgba(54,224,192,.06),
+    0 0 0 18px rgba(54,224,192,.025),
+    0 0 55px rgba(54,224,192,.35),
+    inset -18px -23px 38px rgba(0,0,0,.65),
+    inset 8px 8px 22px rgba(255,255,255,.14);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:.3s;
+  overflow:hidden;
+}
+
+.center::before{
+  content:"";
+  position:absolute;
+  width:130%;
+  height:35%;
+  left:-15%;
+  top:9%;
+  background:linear-gradient(180deg,rgba(255,255,255,.15),transparent);
+  transform:rotate(-20deg);
+  border-radius:50%;
+}
+
+.center:hover{
+  transform:translate(-50%,-50%) scale(1.08);
+  box-shadow:0 0 85px rgba(54,224,192,.48),inset -18px -23px 38px rgba(0,0,0,.65);
+}
+
+.center-main{
+  position:relative;
+  font-family:"Space Grotesk",sans-serif;
+  font-weight:900;
+  font-size:clamp(32px,4.1vw,47px);
+  letter-spacing:2px;
+  text-shadow:0 4px 12px rgba(0,0,0,.65);
+}
+
+.center-sub{
+  position:relative;
+  margin-top:7px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:#8bffe7;
+}
+
+.center-hint{
+  position:relative;
+  font-size:10px;
+  color:#c5e8e8;
+  margin-top:13px;
+  letter-spacing:1px;
+  font-weight:700;
+}
+
+/* FLOATING TOPIC NODES */
+
+.topic{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:clamp(138px,16.2vw,177px);
+  min-height:94px;
+  padding:11px 9px;
+  border:1px solid rgba(102,205,226,.48);
+  border-radius:16px;
+  background:
+    linear-gradient(145deg,rgba(42,83,105,.98),rgba(11,27,46,.99) 70%);
+  box-shadow:
+    0 12px 22px rgba(0,0,0,.48),
+    0 4px 0 rgba(4,12,23,.9),
+    inset 0 1px 1px rgba(255,255,255,.18),
+    inset 0 -10px 20px rgba(0,0,0,.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  cursor:pointer;
+  transition:border-color .25s,background .25s,box-shadow .25s;
+  text-align:center;
+  user-select:none;
+}
+
+.topic:hover,.topic.active{
+  border-color:var(--accent);
+  background:linear-gradient(145deg,#246e76,#102b43);
+  box-shadow:
+    0 0 0 3px rgba(54,224,192,.12),
+    0 0 28px rgba(54,224,192,.3),
+    0 12px 22px rgba(0,0,0,.5),
+    inset 0 1px rgba(255,255,255,.3);
+}
+
+.topic-number{
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold);
+  font-weight:900;
+  margin-bottom:6px;
+}
+
+.topic-icon{
+  font-size:21px;
+  line-height:1;
+  margin-bottom:6px;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));
+}
+
+.topic-name{
+  font-size:clamp(11px,1.18vw,14px);
+  font-weight:900;
+  line-height:1.3;
+  color:white;
+  overflow-wrap:anywhere;
+}
+
+/* SUBTOPICS */
+
+.subtopic-box{
+  display:none;
+  position:absolute;
+  z-index:15;
+  width:min(310px,85vw);
+  padding:17px;
+  border:1px solid rgba(54,224,192,.65);
+  border-radius:17px;
+  background:rgba(5,18,31,.98);
+  box-shadow:0 20px 55px rgba(0,0,0,.65),0 0 30px rgba(54,224,192,.1);
+}
+
+.subtopic-box.show{display:block}
+
+.subtopic-heading{
+  color:var(--accent);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:18px;
+  font-weight:700;
+  margin:0 0 12px;
+  line-height:1.35;
+}
+
+.subtopic-list{
+  display:grid;
+  gap:8px;
+}
+
+.subtopic{
+  width:100%;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  padding:11px 12px;
+  text-align:left;
+  color:#f3f8ff;
+  font-size:13px;
+  font-weight:800;
+  line-height:1.35;
+  background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+  cursor:pointer;
+  transition:.2s;
+}
+
+.subtopic:hover{
+  border-color:var(--accent);
+  background:rgba(54,224,192,.13);
+  padding-left:17px;
+}
+
+.subtopic span{color:var(--accent);margin-right:8px}
+
+/* DETAIL MODAL */
+
+.modal-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  padding:20px;
+  overflow-y:auto;
+  background:rgba(1,6,13,.85);
+  backdrop-filter:blur(12px);
+}
+
+.modal-backdrop.show{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+.modal{
+  position:relative;
+  width:min(100%,950px);
+  margin:auto;
+  border:1px solid rgba(54,224,192,.4);
+  border-radius:22px;
+  overflow:hidden;
+  background:#0b1929;
+  box-shadow:0 25px 100px rgba(0,0,0,.7),0 0 40px rgba(54,224,192,.09);
+}
+
+.modal-hero{
+  min-height:270px;
+  display:flex;
+  align-items:flex-end;
+  padding:30px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.modal-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(4,13,24,.98),rgba(4,13,24,.08));
+}
+
+.modal-hero-content{position:relative;z-index:2}
+
+.modal-label{
+  color:var(--accent);
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.modal-hero h2{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(28px,4vw,43px);
+  margin:10px 0 0;
+  line-height:1.15;
+}
+
+.close{
+  position:absolute;
+  z-index:5;
+  top:17px;
+  right:17px;
+  height:43px;
+  width:43px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  color:white;
+  background:rgba(0,0,0,.6);
+  font-size:25px;
+  cursor:pointer;
+}
+
+.modal-content{padding:28px}
+
+.modal-content p{
+  font-size:16px;
+  line-height:1.8;
+  color:#c6d5e6;
+  margin:8px 0 20px;
+}
+
+.modal-content h3{
+  font-size:20px;
+  color:var(--accent);
+  margin:25px 0 10px;
+}
+
+.modal-content ul{padding-left:23px}
+
+.modal-content li{
+  color:#c6d5e6;
+  font-size:15px;
+  line-height:1.75;
+  padding:3px 0;
+}
+
+.content-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+
+.info-card{
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:13px;
+  padding:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+}
+
+.info-card h3{margin:0 0 8px;font-size:17px}
+.info-card p{font-size:14px;margin:0;line-height:1.7}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+  .page{
+    grid-template-columns:1fr;
+    padding:25px 3%;
+  }
+  .hero{
+    text-align:center;
+    padding:20px 10px 0;
+  }
+  .hero h1{white-space:normal}
+  .hero-line{margin:22px auto}
+  .hero-description{margin:auto}
+  .hero-points{justify-content:center}
+  .hero-note{margin-top:22px}
+  .universe{width:min(100%,700px)}
+}
+
+@media(max-width:620px){
+  .page{padding:22px 10px}
+  .hero h1{
+    font-size:43px;
+    letter-spacing:-2px;
+  }
+  .hero-description{font-size:15px}
+  .hero-point{font-size:11px}
+  .universe{width:100%;min-width:0}
+  .topic{
+    width:clamp(106px,28vw,135px);
+    min-height:76px;
+    padding:8px 5px;
+    border-radius:12px;
+  }
+  .topic-number{font-size:9px}
+  .topic-icon{font-size:17px}
+  .topic-name{font-size:10px}
+  .center{width:145px}
+  .center-main{font-size:30px}
+  .center-sub{font-size:10px}
+  .center-hint{font-size:9px}
+  .content-grid{grid-template-columns:1fr}
+  .modal-backdrop{padding:9px}
+  .modal-hero{min-height:220px;padding:20px}
+  .modal-content{padding:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .ring-glow{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <!-- LEFT SIDE: MAIN BRANDING -->
+
+  <section class="hero">
+
+    <div class="hero-label">
+      <span class="live-dot"></span>
+      EXPLORE • UNDERSTAND • PREVENT
+    </div>
+
+    <h1>
+      FRAUD
+      <span>INTELLIGENCE</span>
+    </h1>
+
+    <div class="hero-line"></div>
+
+    <p class="hero-description">
+      Explore the world of <strong>financial crime.</strong>
+      Discover fraud types, understand warning signs and learn how investigations and prevention work.
+    </p>
+
+    <div class="hero-points">
+      <div class="hero-point"><span>✦</span> Fraud Types</div>
+      <div class="hero-point"><span>✦</span> Risk Signals</div>
+      <div class="hero-point"><span>✦</span> Investigation</div>
+      <div class="hero-point"><span>✦</span> Prevention</div>
+    </div>
+
+    <div class="hero-note">
+      10 DOMAINS &nbsp; • &nbsp; 50 SUBTOPICS &nbsp; • &nbsp; ONE UNIVERSE
+    </div>
+
+  </section>
+
+  <!-- RIGHT SIDE: 3D FRAUD UNIVERSE -->
+
+  <section class="universe-wrap">
+
+    <div class="universe" id="universe">
+
+      <div class="ambient"></div>
+
+      <div class="ring ring-outer"></div>
+      <div class="ring ring-middle"></div>
+      <div class="ring ring-inner"></div>
+      <div class="ring ring-glow"></div>
+
+      <button class="center" onclick="openGeneral()">
+        <span class="center-main">FRAUD</span>
+        <span class="center-sub">INTELLIGENCE</span>
+        <span class="center-hint">EXPLORE THE CORE ↗</span>
+      </button>
+
+      <div class="subtopic-box" id="subtopicBox">
+        <h3 class="subtopic-heading" id="subtopicHeading"></h3>
+        <div class="subtopic-list" id="subtopicList"></div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- DETAIL MODAL -->
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
+  <article class="modal">
+
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div class="modal-hero" id="modalHero">
+      <div class="modal-hero-content">
+        <div class="modal-label" id="modalCategory">Fraud intelligence</div>
+        <h2 id="modalTitle">Fraud topic</h2>
+      </div>
+    </div>
+
+    <div class="modal-content" id="modalContent"></div>
+
+  </article>
+</div>
+
+<script>
+const categories=[
+{
+name:"Banking & Payment Fraud",icon:"🏦",
+subs:["Credit Card Fraud","Debit Card & ATM Fraud","Online Banking Fraud","Cheque Fraud","Wire Transfer Fraud"],
+image:"photo-1541354329998-f4d9a9f9297f"
+},
+{
+name:"Digital Payment & UPI Fraud",icon:"📱",
+subs:["UPI Collect Request Fraud","QR Code Payment Fraud","Fake Payment Confirmation","Mobile Wallet Fraud","Payment App Impersonation"],
+image:"photo-1556742049-0cfed4f6a45d"
+},
+{
+name:"Identity & Account Fraud",icon:"🪪",
+subs:["Identity Theft","Synthetic Identity Fraud","Account Takeover","New Account Fraud","Identity Document Fraud"],
+image:"photo-1563013544-824ae1b704d3"
+},
+{
+name:"Social Engineering & Online Fraud",icon:"🎭",
+subs:["Phishing","Vishing","Smishing","Impersonation Scams","Remote Access Scams"],
+image:"photo-1516321318423-f06f85e504b3"
+},
+{
+name:"E-commerce & Consumer Fraud",icon:"🛒",
+subs:["Online Shopping Fraud","Refund & Return Fraud","Marketplace Seller Fraud","Non-Delivery Fraud","Subscription Fraud"],
+image:"photo-1556740749-887f6717d7e4"
+},
+{
+name:"Cryptocurrency & Digital Asset Fraud",icon:"₿",
+subs:["Crypto Investment Scams","Wallet & Exchange Account Fraud","Rug Pulls & Fake Projects","Fake Crypto Exchanges","Romance-Based Crypto Scams"],
+image:"photo-1621761191319-c6fb62004040"
+},
+{
+name:"Investment & Financial Fraud",icon:"📈",
+subs:["Ponzi Schemes","Pyramid Schemes","Securities & Investment Fraud","Unregulated Investment Offers","Market Manipulation"],
+image:"photo-1611974789855-9c2a0a7236a3"
+},
+{
+name:"Lending & Loan Fraud",icon:"💳",
+subs:["Loan Application Fraud","Advance-Fee Loan Scams","Mortgage & Lending Fraud","Loan Identity Fraud","Debt Collection Scams"],
+image:"photo-1450101499163-c8848c66ca85"
+},
+{
+name:"Business & Corporate Fraud",icon:"🏢",
+subs:["Invoice & Billing Fraud","Business Email Compromise","Payroll & Employee Fraud","Procurement Fraud","Vendor Impersonation"],
+image:"photo-1486406146926-c627a92ad1ab"
+},
+{
+name:"Emerging & Specialized Fraud",icon:"🤖",
+subs:["Deepfake & AI-Enabled Fraud","Romance Scams","Money Mule Activity","Employment Scams","Charity & Donation Fraud"],
+image:"photo-1677442136019-21780ecad995"
+}
+];
+
+const descriptions={
+"Credit Card Fraud":"The unauthorized use of another person's credit card details to make purchases or payments.",
+"Debit Card & ATM Fraud":"Fraud involving unauthorized debit-card transactions, compromised card information or misuse of ATM access.",
+"Online Banking Fraud":"Criminal activity that targets online banking credentials, accounts or payment instructions.",
+"Cheque Fraud":"The use of altered, forged, counterfeit or stolen cheques to obtain money or goods.",
+"Wire Transfer Fraud":"Fraud that manipulates or redirects electronic bank transfers.",
+"UPI Collect Request Fraud":"A scam in which a victim is persuaded to approve a payment request believing they are receiving money.",
+"QR Code Payment Fraud":"Misleading QR codes or payment instructions are used to deceive a payer.",
+"Fake Payment Confirmation":"A false payment screenshot or notification is presented to make a transaction appear successful.",
+"Mobile Wallet Fraud":"Unauthorized access or deceptive transactions involving digital wallets.",
+"Payment App Impersonation":"A criminal pretends to represent a genuine payment app or support team.",
+"Identity Theft":"The misuse of another person's personal information to impersonate them or access services.",
+"Synthetic Identity Fraud":"A fabricated identity is created using a combination of genuine and false personal information.",
+"Account Takeover":"A criminal gains unauthorized control of an existing customer account.",
+"New Account Fraud":"An account is opened using stolen, fabricated or misrepresented identity information.",
+"Identity Document Fraud":"Fake, altered or misused identity documents are used to deceive an institution.",
+"Phishing":"Fraudulent messages or websites trick people into revealing credentials or sensitive information.",
+"Vishing":"Voice calls are used to impersonate trusted organizations and manipulate victims.",
+"Smishing":"Fraudulent SMS messages attempt to steal information or trigger unauthorized activity.",
+"Impersonation Scams":"A criminal pretends to be a trusted person, business or authority.",
+"Remote Access Scams":"A victim is persuaded to grant device access, exposing accounts or information.",
+"Online Shopping Fraud":"A buyer is deceived by a fake store, misleading product listing or dishonest seller.",
+"Refund & Return Fraud":"A refund or return process is manipulated to obtain money or goods improperly.",
+"Marketplace Seller Fraud":"A fraudulent seller uses an online marketplace listing to deceive buyers.",
+"Non-Delivery Fraud":"Payment is taken for goods or services that are never delivered.",
+"Subscription Fraud":"A consumer is misled into unwanted recurring charges or unauthorized subscriptions.",
+"Crypto Investment Scams":"False or misleading cryptocurrency investment opportunities are used to obtain funds.",
+"Wallet & Exchange Account Fraud":"Digital asset accounts or wallets are accessed or manipulated without authorization.",
+"Rug Pulls & Fake Projects":"A fraudulent crypto project attracts funds and then abandons the project or removes liquidity.",
+"Fake Crypto Exchanges":"A deceptive platform imitates a genuine exchange or invents investment balances.",
+"Romance-Based Crypto Scams":"A relationship built online is used to persuade a victim to send money into a fraudulent investment.",
+"Ponzi Schemes":"Returns to earlier participants are paid using money collected from newer participants rather than genuine profits.",
+"Pyramid Schemes":"Participants are rewarded mainly for recruiting others instead of selling genuine products or services.",
+"Securities & Investment Fraud":"Investors are deceived through false claims, manipulated information or dishonest investment practices.",
+"Unregulated Investment Offers":"Investment products are promoted without appropriate authorization, safeguards or transparency.",
+"Market Manipulation":"Trading or information is manipulated to create a misleading impression of market activity.",
+"Loan Application Fraud":"False or manipulated information is provided to obtain credit or loan approval.",
+"Advance-Fee Loan Scams":"A borrower is asked to pay an upfront fee for a loan that is never genuinely provided.",
+"Mortgage & Lending Fraud":"Misrepresentation or deception occurs during mortgage origination, servicing or lending.",
+"Loan Identity Fraud":"Another person's identity or fabricated identity information is used in a loan application.",
+"Debt Collection Scams":"A criminal impersonates a debt collector or misrepresents a debt to demand payment.",
+"Invoice & Billing Fraud":"False, altered or duplicated invoices are used to obtain unauthorized payments.",
+"Business Email Compromise":"A criminal impersonates or compromises a business email account to manipulate financial transactions.",
+"Payroll & Employee Fraud":"Payroll processes or employee records are manipulated to obtain unauthorized payments.",
+"Procurement Fraud":"Purchasing processes are manipulated through collusion, false records or undisclosed conflicts.",
+"Vendor Impersonation":"A criminal pretends to be a legitimate supplier and requests payment to fraudulent bank details.",
+"Deepfake & AI-Enabled Fraud":"AI-generated voices, images or videos are used to impersonate people or support deception.",
+"Romance Scams":"A fraudster builds a false romantic relationship to manipulate someone into sending money.",
+"Money Mule Activity":"A person or account is used to receive, transfer or move funds linked to criminal activity.",
+"Employment Scams":"Fake job offers or recruitment processes are used to collect money or sensitive information.",
+"Charity & Donation Fraud":"False charitable appeals or impersonated organizations collect donations dishonestly."
+};
+
+const universe=document.getElementById("universe");
+const subtopicBox=document.getElementById("subtopicBox");
+const subtopicHeading=document.getElementById("subtopicHeading");
+const subtopicList=document.getElementById("subtopicList");
+const topicElements=[];
+
+let angle=0;
+let lastFrame=0;
+
+categories.forEach((cat,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="topic";
+  button.innerHTML=`
+    <span class="topic-number">DOMAIN ${String(index+1).padStart(2,"0")}</span>
+    <span class="topic-icon">${cat.icon}</span>
+    <span class="topic-name">${cat.name}</span>
+  `;
+  button.setAttribute("aria-label",cat.name);
+  button.addEventListener("mouseenter",()=>showSubtopics(index,button));
+  button.addEventListener("focus",()=>showSubtopics(index,button));
+  button.addEventListener("click",()=>showSubtopics(index,button));
+  universe.appendChild(button);
+  topicElements.push(button);
+});
+
+function positionTopics(){
+  const rect=universe.getBoundingClientRect();
+  const mobile=window.innerWidth<=620;
+  const radiusX=rect.width*(mobile?.405:.405);
+  const radiusY=rect.height*(mobile?.365:.405);
+  const cx=rect.width/2;
+  const cy=rect.height/2;
+
+  topicElements.forEach((el,index)=>{
+    const a=angle+(index*Math.PI*2/categories.length)-Math.PI/2;
+    el.style.left=(cx+Math.cos(a)*radiusX)+"px";
+    el.style.top=(cy+Math.sin(a)*radiusY)+"px";
+  });
+}
+
+function animate(time){
+  if(time-lastFrame>32){
+    angle+=.0015;
+    positionTopics();
+    lastFrame=time;
+  }
+  requestAnimationFrame(animate);
+}
+
+function showSubtopics(index,button){
+  topicElements.forEach(el=>el.classList.remove("active"));
+  button.classList.add("active");
+
+  const cat=categories[index];
+  subtopicHeading.textContent=cat.name;
+  subtopicList.innerHTML="";
+
+  cat.subs.forEach(sub=>{
+    const item=document.createElement("button");
+    item.className="subtopic";
+    item.innerHTML=`<span>↗</span>${escapeHTML(sub)}`;
+    item.addEventListener("click",()=>openTopic(index,sub));
+    subtopicList.appendChild(item);
+  });
+
+  const u=universe.getBoundingClientRect();
+  const b=button.getBoundingClientRect();
+  const width=Math.min(310,window.innerWidth*.85);
+  let left=b.left-u.left+b.width/2-width/2;
+  let top=b.bottom-u.top+12;
+
+  left=Math.max(5,Math.min(left,u.width-width-5));
+  if(top+290>u.height)top=Math.max(5,b.top-u.top-290);
+
+  subtopicBox.style.left=left+"px";
+  subtopicBox.style.top=top+"px";
+  subtopicBox.classList.add("show");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function showModal(title,category,description,image){
+  document.getElementById("modalCategory").textContent=category;
+  document.getElementById("modalTitle").textContent=title;
+
+  document.getElementById("modalHero").style.backgroundImage=
+    `linear-gradient(0deg,rgba(4,13,24,.2),rgba(4,13,24,.05)),url('https://images.unsplash.com/${image}?auto=format&fit=crop&w=1500&q=85')`;
+
+  document.getElementById("modalContent").innerHTML=`
+    <p>${escapeHTML(description)}</p>
+
+    <div class="content-grid">
+      <div class="info-card">
+        <h3>How it works</h3>
+        <p>Fraudsters exploit weaknesses in trust, identity, processes or technology to obtain an unfair benefit.</p>
+      </div>
+      <div class="info-card">
+        <h3>Why it matters</h3>
+        <p>It can cause financial loss, customer harm, account compromise and reputational damage.</p>
+      </div>
+    </div>
+
+    <h3>Warning signs</h3>
+    <ul>
+      <li>Unusual transaction patterns or activity outside normal customer behaviour.</li>
+      <li>Inconsistent identity, contact, device or account information.</li>
+      <li>Unexpected urgency or pressure to bypass normal procedures.</li>
+      <li>Unusual changes to payment instructions or beneficiaries.</li>
+      <li>Information that cannot be independently verified.</li>
+    </ul>
+
+    <h3>Investigation approach</h3>
+    <ul>
+      <li>Establish a clear timeline and understand expected customer activity.</li>
+      <li>Review relevant transaction records and account events.</li>
+      <li>Verify identity information through approved channels.</li>
+      <li>Identify links between accounts, devices and beneficiaries.</li>
+      <li>Document evidence and escalate according to internal policy.</li>
+    </ul>
+
+    <h3>Prevention and controls</h3>
+    <ul>
+      <li>Use strong authentication and appropriate verification checks.</li>
+      <li>Apply transaction monitoring and risk-based reviews.</li>
+      <li>Educate customers and employees about warning signs.</li>
+      <li>Verify sensitive requests using trusted contact details.</li>
+      <li>Maintain clear escalation and reporting procedures.</li>
+    </ul>
+
+    <h3>Fraud analyst perspective</h3>
+    <p>A good fraud analyst evaluates the full context, compares evidence, identifies risk indicators and records a clear, defensible decision.</p>
+  `;
+
+  document.getElementById("modalBackdrop").classList.add("show");
+}
+
+function openTopic(index,sub){
+  const cat=categories[index];
+  showModal(
+    sub,
+    cat.name,
+    descriptions[sub]||"This fraud type involves deception, misuse of information or unauthorized activity that can cause financial or personal harm.",
+    cat.image
+  );
+}
+
+function openGeneral(){
+  showModal(
+    "Understanding Fraud",
+    "Fraud fundamentals",
+    "Fraud is an intentional act of deception, misrepresentation or concealment designed to obtain an unfair or unlawful benefit. It can target individuals, financial institutions, businesses and public organizations.",
+    "photo-1563013544-824ae1b704d3"
+  );
+
+  document.getElementById("modalContent").innerHTML=`
+    <div class="content-grid">
+      <div class="info-card"><h3>01. Deception</h3><p>False information, impersonation or concealment is used to mislead.</p></div>
+      <div class="info-card"><h3>02. Intent</h3><p>The activity involves deliberate conduct rather than an ordinary mistake.</p></div>
+      <div class="info-card"><h3>03. Unfair gain</h3><p>The purpose may be financial gain, access to services or valuable information.</p></div>
+      <div class="info-card"><h3>04. Harm</h3><p>Victims may experience financial loss, identity misuse or loss of trust.</p></div>
+    </div>
+
+    <h3>Major fraud areas</h3>
+    <p>Fraud can occur in banking, digital payments, identity systems, online platforms, investments, lending, business operations and emerging technologies.</p>
+
+    <h3>Common stages of a fraud event</h3>
+    <ul>
+      <li>Target selection and identification of a vulnerability.</li>
+      <li>Deception, impersonation or misuse of access.</li>
+      <li>Attempted unauthorized transaction or benefit.</li>
+      <li>Movement or concealment of proceeds.</li>
+      <li>Detection, investigation and response.</li>
+    </ul>
+
+    <h3>How fraud is detected</h3>
+    <ul>
+      <li>Transaction monitoring and anomaly detection.</li>
+      <li>Customer due diligence and identity verification.</li>
+      <li>Behavioural analysis and account activity review.</li>
+      <li>Document checks, alerts and investigation referrals.</li>
+    </ul>
+
+    <h3>How organizations prevent fraud</h3>
+    <ul>
+      <li>Strong internal controls and separation of duties.</li>
+      <li>Risk-based monitoring and secure authentication.</li>
+      <li>Employee awareness and customer education.</li>
+      <li>Timely escalation, reporting and investigation.</li>
+    </ul>
+
+    <h3>The role of a fraud analyst</h3>
+    <p>A fraud analyst reviews alerts, investigates suspicious activity, evaluates evidence, identifies patterns and helps protect customers and organizations.</p>
+  `;
+}
+
+function closeModal(){
+  document.getElementById("modalBackdrop").classList.remove("show");
+}
+
+function backdropClose(event){
+  if(event.target.id==="modalBackdrop")closeModal();
+}
+
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".topic") &&
+     !event.target.closest(".subtopic-box") &&
+     !event.target.closest(".center")){
+    subtopicBox.classList.remove("show");
+    topicElements.forEach(el=>el.classList.remove("active"));
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    closeModal();
+    subtopicBox.classList.remove("show");
+  }
+});
+
+window.addEventListener("resize",positionTopics);
+
+positionTopics();
+requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>
